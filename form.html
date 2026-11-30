@@ -48,6 +48,7 @@ h2{text-align:center;font-size:11pt;line-height:1.17;margin:6.5mm 0 6mm;padding-
 .sig{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:9pt;margin-top:8mm;line-height:1.35}
 .sig .tt{position:relative;height:35mm;display:flex;align-items:center;justify-content:center}
 .sig .tt img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none}
+.sig .tt2 img{top:auto;bottom:1mm;transform:translateX(-50%)}
 @media (min-width:900px){
 .app{display:grid;grid-template-columns:340px 1fr;align-items:start}
 .panel{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--bd);border-bottom:0}
@@ -173,7 +174,7 @@ function build(){
  var blk=document.createElement("div");blk.innerHTML='<div class="phw">'+(p?'<img src="'+p+'">':poster())+'</div>'
  +'<div class="sig"><div></div><div style="padding-right:6mm;text-align:right">'+val("kota")+', '+esc(tglId($("tgl").value,0))+'</div>'
  +'<div>PETUGAS YANG MELAKSANAKAN</div><div>Mengetahui,</div><div>&nbsp;</div><div>'+val("mJab")+'</div>'
- +'<div class="tt">'+tg("sg1")+'</div><div class="tt">'+tg("sg2")+'</div>'
+ +'<div class="tt">'+tg("sg1")+'</div><div class="tt tt2">'+tg("sg2")+'</div>'
  +'<div><u>'+val("pNama")+'</u><br>'+val("pPangkat")+'</div><div><u>'+val("mNama")+'</u><br>'+val("mPangkat")+'</div></div>';
  cur.appendChild(blk);if(cur.scrollHeight>cur.clientHeight+1){cur.removeChild(blk);var s=document.createElement("section");s.className="page";var c=document.createElement("div");c.className="content";c.appendChild(blk);s.appendChild(c);P.appendChild(s)}
  $("hari").textContent=tglId($("tgl").value,1);fit()}
